@@ -6,13 +6,15 @@ Detects potholes in road photos with YOLOv8n, estimates rough severity, shows th
 
 [RDD2022 India Pothole D40](https://www.kaggle.com/datasets/vidishbijalwan/rdd2022-india-pothole-d40), a user-made subset of the RDD2022 road damage dataset (Arya et al.). Only the pothole class (D40) is used. The data is split 80/20 into training and validation and is not included here.
 
-## Results (validation set)
+## Results (validation set, 30 epochs)
 
-| Precision | Recall | mAP50 | mAP50-95 |
+| Model | Image size | Batch | mAP50 |
 |---|---|---|---|
-| 0.53 | 0.48 | 0.47 | 0.19 |
+| YOLOv8n | 640 | 16 | 0.47 |
+| YOLOv8s | 640 | 16 | 0.48 |
+| YOLOv8n | 960 | 8 | 0.46 |
 
-This is an early baseline: about half of the detections are correct and about half of the labelled potholes are found.
+Neither a larger model nor a larger image size gave a meaningful improvement in these single runs, so YOLOv8n at 640 is used. For that model, precision is 0.53 and recall 0.48: about half of the detections are correct and about half of the labelled potholes are found.
 
 ## Limitations
 

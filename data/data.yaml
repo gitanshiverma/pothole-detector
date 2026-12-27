@@ -1,0 +1,4 @@
+path: C:/Users/user/Downloads/pothole-project/data
+train: images/train
+val: images/val
+names: [pothole]

@@ -16,6 +16,16 @@ Detects potholes in road photos with YOLOv8n, estimates rough severity, shows th
 
 Neither a larger model nor a larger image size gave a meaningful improvement in these single runs, so YOLOv8n at 640 is used. For that model, precision is 0.53 and recall 0.48: about half of the detections are correct and about half of the labelled potholes are found.
 
+## Failure analysis
+
+From a visual check of a few road photos in the app (not compared against the ground-truth labels):
+
+- Shallow, dusty potholes with the same colour as the road can be missed, even close to the camera.
+- On a road with several damaged spots, only some are detected.
+- A dark wet area at the roadside was detected as a pothole.
+- A repaired or worn patch was detected as a pothole.
+- Many detections have low confidence (about 0.25 to 0.35).
+
 ## Limitations
 
 - Trained only on potholes, so cracks and road collapse are not handled.
